@@ -174,3 +174,11 @@ Organizations should use multiple security controls to reduce the risk of AI-gen
 Sensitive requests, such as financial transfers, password changes, or access to confidential information, should be independently verified through a trusted communication channel. Multi-factor authentication can help protect accounts when passwords are compromised. Organizations should also use dual approval for sensitive transactions and establish clear procedures for reporting suspicious messages, calls, or videos.
 
 Technical detection tools are useful, but they should be combined with human verification, employee awareness, and organizational security policies.
+
+## Human Risk Analysis
+
+AI-generated social engineering creates significant human security risks because attackers can exploit trust, urgency, fear, and authority to influence users' decisions. Deepfake audio and video can increase this risk by imitating familiar voices and appearances, while AI-generated phishing messages may use professional and convincing language.
+
+Employees should not assume that a familiar voice, realistic video, or well-written message proves a person's identity. Suspicious requests involving passwords, financial transactions, confidential information, or account access should be independently verified before any action is taken.
+
+Human judgment remains an important part of cybersecurity. Organizations should therefore combine technical detection systems with security awareness training and clear verification procedures.
