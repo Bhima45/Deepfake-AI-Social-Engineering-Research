@@ -166,3 +166,11 @@ LaGuardia Community College, City University of New York
 
 This repository is intended exclusively for academic,
 educational, and defensive cybersecurity research.
+
+## Organizational Defense Recommendations
+
+Organizations should use multiple security controls to reduce the risk of AI-generated social engineering attacks. Employee security awareness training should teach users that professional-looking emails, familiar voices, and realistic video are not always proof of identity.
+
+Sensitive requests, such as financial transfers, password changes, or access to confidential information, should be independently verified through a trusted communication channel. Multi-factor authentication can help protect accounts when passwords are compromised. Organizations should also use dual approval for sensitive transactions and establish clear procedures for reporting suspicious messages, calls, or videos.
+
+Technical detection tools are useful, but they should be combined with human verification, employee awareness, and organizational security policies.
