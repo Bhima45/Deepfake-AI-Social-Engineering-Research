@@ -182,3 +182,90 @@ AI-generated social engineering creates significant human security risks because
 Employees should not assume that a familiar voice, realistic video, or well-written message proves a person's identity. Suspicious requests involving passwords, financial transactions, confidential information, or account access should be independently verified before any action is taken.
 
 Human judgment remains an important part of cybersecurity. Organizations should therefore combine technical detection systems with security awareness training and clear verification procedures.
+## Revised Experimental Evaluation
+
+The original synthetic phishing experiment was extended
+using real-world email datasets and a machine learning
+baseline.
+
+### Dataset Preparation
+
+- Sources: Nazario and SpamAssassin
+- Total selected emails: 2,000
+- Legitimate emails: 1,000
+- Phishing emails: 1,000
+- Training dataset: 1,600 emails (80%)
+- Testing dataset: 400 emails (20%)
+- Random seed: 42
+
+### Detection Methods
+
+1. Original rule-based detection
+2. Improved rule-based detection
+3. TF-IDF with Logistic Regression
+
+### Final Testing Results
+
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| Original Rules | 73.50% | 86.15% | 56.00% | 67.88% |
+| Improved Rules | 75.25% | 86.86% | 59.50% | 70.62% |
+| TF-IDF + Logistic Regression | 98.75% | 99.49% | 98.00% | 98.74% |
+
+### Performance Comparison
+
+![Model Comparison](revised_experiment/final_model_comparison.png)
+
+### Research Findings
+
+The improved rules demonstrated better detection
+performance than the original rules. Logistic regression
+achieved the highest performance on the selected
+test dataset.
+
+### Limitations
+
+The experiment uses historical email datasets and
+does not directly evaluate audio or video deepfakes.
+Dataset source differences may influence classification
+performance. Further independent validation is needed
+before applying the model in real-world environments.
+## Reproducing the Revised Experiment
+
+### Required Software
+
+- Python 3
+- pandas
+- numpy
+- scikit-learn
+- matplotlib
+
+### Dataset Sources
+
+https://github.com/rokibulroni/Phishing-Email-Dataset
+
+The raw email datasets are excluded from this repository.
+Download the Nazario and SpamAssassin datasets separately.
+
+The experiment uses a balanced dataset of 2,000 emails
+with an 80/20 stratified split and random seed 42.
+
+### Running the Experiment
+
+After downloading the raw datasets into
+revised_experiment/data/, execute:
+
+    python revised_experiment/prepare_dataset.py
+    python revised_experiment/evaluate_rules.py
+    python revised_experiment/evaluate_test.py
+    python revised_experiment/ml_baseline.py
+    python revised_experiment/final_comparison.py
+
+The scripts generate evaluation metrics, comparison
+tables, and performance graphs.
+
+### Ethical Considerations
+
+This research is conducted for academic and defensive
+cybersecurity purposes. No phishing messages were sent
+to real users during the experiment.
