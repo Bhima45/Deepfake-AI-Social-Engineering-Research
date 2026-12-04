@@ -1,0 +1,404 @@
+# AI Phishing Detection Experiment
+# Authors: Bhim PunChhantyal and Pasang Sherpa
+# LaGuardia Community College, CUNY
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import re
+
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix,
+    classification_report
+)
+
+print("Research environment initialized successfully.")
+print("All required libraries imported.")
+
+
+
+# Step 2: Define phishing detection rules
+
+rules = {
+    "Urgency": r"\b(urgent|immediately|asap|deadline)\b",
+    "Sensitive Information": r"\b(password|credentials|verification code|pin)\b",
+    "Financial Request": r"\b(payment|wire transfer|gift card|bank account)\b",
+    "Account Warning": r"\b(suspended|locked|expired|restricted)\b",
+    "Verification Bypass": r"\b(confidential|do not contact|bypass approval)\b",
+    "Suspicious Link Request": r"\b(click here|verify your account|login now)\b"
+}
+
+# Set the classification threshold
+threshold = 2
+
+def detect_phishing(message):
+    matched_rules = []
+
+    for rule_name, pattern in rules.items():
+        if re.search(pattern, message, re.IGNORECASE):
+            matched_rules.append(rule_name)
+
+    risk_score = len(matched_rules)
+    prediction = 1 if risk_score >= threshold else 0
+
+    return risk_score, prediction, matched_rules
+
+print("Detection rules initialized successfully.")
+print("Total detection rules:", len(rules))
+print("Classification threshold:", threshold)
+
+
+
+# Step 3: Test the detection function
+
+test_messages = [
+    "The team meeting is scheduled for Monday.",
+    "Simulated security incident: urgent password request."
+]
+
+for message in test_messages:
+    score, prediction, matched = detect_phishing(message)
+
+    print("Message:", message)
+    print("Risk Score:", score)
+    print("Prediction:", "Suspicious" if prediction == 1 else "Legitimate")
+    print("Matched Rules:", matched)
+    print("-" * 50)
+
+
+
+# Step 4: Prepare experimental dataset
+
+dataset = []
+
+def add_sample(category, message, label):
+    dataset.append({
+        "ID": len(dataset) + 1,
+        "Category": category,
+        "Message": message,
+        "Actual_Label": label
+    })
+
+print("Dataset structure initialized successfully.")
+print("Dataset ready for sample collection.")
+
+
+
+# Step 5: Add legitimate communication samples
+
+legitimate_messages = [
+    "The department meeting is scheduled for Monday.",
+    "Please review the attached project report.",
+    "Your vacation request has been approved.",
+    "The training session begins at 10 AM.",
+    "Please submit your weekly timesheet by Friday.",
+    "The office will be closed for the holiday.",
+    "Your payment receipt is available in the official portal.",
+    "The deadline for the assignment is tomorrow.",
+    "Please contact IT support for password assistance.",
+    "The updated employee handbook is available."
+]
+
+for message in legitimate_messages:
+    add_sample("Legitimate", message, 0)
+
+print("Legitimate samples added:", len(legitimate_messages))
+print("Total dataset samples:", len(dataset))
+
+
+
+# Step 6: Add traditional-style synthetic samples
+# These descriptions were generated using AI.
+
+traditional_messages = [
+    "A fraudulent message requesting a password reset.",
+    "A fake bank notification requesting confidential information.",
+    "A deceptive message claiming an account has been suspended.",
+    "A fraudulent request involving gift card purchases.",
+    "A message impersonating an IT support representative.",
+    "A suspicious notification concerning an urgent payment.",
+    "A fraudulent request for a verification code.",
+    "A fake manager requesting an unauthorized financial transaction.",
+    "A deceptive notification claiming the recipient has won a prize.",
+    "A suspicious message requesting confidential employee information."
+]
+
+for message in traditional_messages:
+    add_sample("Traditional-Style Synthetic", message, 1)
+
+print("Traditional-style samples added:", len(traditional_messages))
+print("Total dataset samples:", len(dataset))
+
+
+
+# Step 7: Add context-rich synthetic phishing descriptions
+
+ai_messages = [
+    "A simulated account security alert involving an urgent request for credentials.",
+    "A fictional executive impersonation involving a confidential payment request.",
+    "A simulated technical support notification requesting account verification.",
+    "A fictional financial notification involving an unexpected bank account change.",
+    "A simulated employee impersonation involving unauthorized access to sensitive records.",
+    "A fictional security alert involving an expired password and immediate action.",
+    "A simulated business communication requesting a confidential wire transfer.",
+    "A fictional account notification involving a verification code and urgent action.",
+    "A simulated vendor impersonation involving a change to billing details.",
+    "A fictional management request involving a financial transaction outside normal approval procedures."
+]
+
+for message in ai_messages:
+    add_sample("Context-Rich Synthetic", message, 1)
+
+print("Context-rich samples added:", len(ai_messages))
+print("Total dataset samples:", len(dataset))
+
+df = pd.DataFrame(dataset)
+
+print("\nDataset distribution:")
+print(df["Category"].value_counts())
+
+
+
+# Step 8: Run the classification experiment
+
+results = df["Message"].apply(detect_phishing)
+
+df["Risk_Score"] = results.apply(lambda x: x[0])
+df["Predicted_Label"] = results.apply(lambda x: x[1])
+df["Matched_Rules"] = results.apply(lambda x: x[2])
+
+df["Prediction"] = df["Predicted_Label"].map({
+    0: "Legitimate",
+    1: "Suspicious"
+})
+
+df["Correct"] = (
+    df["Actual_Label"] == df["Predicted_Label"]
+)
+
+print("Classification experiment completed.")
+print("Total samples evaluated:", len(df))
+
+display(df[[
+    "ID",
+    "Category",
+    "Risk_Score",
+    "Actual_Label",
+    "Predicted_Label",
+    "Prediction",
+    "Correct"
+]])
+
+
+
+# Step 9: Calculate performance metrics
+
+y_true = df["Actual_Label"]
+y_pred = df["Predicted_Label"]
+
+accuracy = accuracy_score(y_true, y_pred)
+precision = precision_score(y_true, y_pred, zero_division=0)
+recall = recall_score(y_true, y_pred, zero_division=0)
+f1 = f1_score(y_true, y_pred, zero_division=0)
+
+print("EXPERIMENTAL PERFORMANCE RESULTS")
+print("=" * 40)
+
+print(f"Accuracy:  {accuracy:.2%}")
+print(f"Precision: {precision:.2%}")
+print(f"Recall:    {recall:.2%}")
+print(f"F1-Score:  {f1:.2%}")
+
+print("\nClassification Report:")
+print(classification_report(
+    y_true,
+    y_pred,
+    target_names=["Legitimate", "Suspicious"],
+    zero_division=0
+))
+
+
+
+# Step 10: Generate confusion matrix
+
+from sklearn.metrics import ConfusionMatrixDisplay
+
+cm = confusion_matrix(y_true, y_pred, labels=[0, 1])
+
+tn, fp, fn, tp = cm.ravel()
+
+print("True Negatives:", tn)
+print("False Positives:", fp)
+print("False Negatives:", fn)
+print("True Positives:", tp)
+
+fig, ax = plt.subplots(figsize=(6, 5))
+
+disp = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=["Legitimate", "Suspicious"]
+)
+
+disp.plot(cmap="Blues", ax=ax, colorbar=False)
+
+plt.title("Confusion Matrix of Rule-Based Detection")
+plt.tight_layout()
+
+plt.savefig("confusion_matrix.pdf",
+            format="pdf",
+            bbox_inches="tight")
+
+plt.show()
+
+print("Figure saved as confusion_matrix.pdf")
+
+
+
+# Step 11: Compare classification rates by category
+
+category_results = (
+    df.groupby("Category")["Correct"].mean() * 100
+)
+
+print("Classification Accuracy by Category:")
+print(category_results)
+
+plt.figure(figsize=(8, 5))
+
+bars = plt.bar(
+    category_results.index,
+    category_results.values,
+    color=["steelblue", "seagreen", "darkorange"]
+)
+
+plt.title("Classification Accuracy by Category")
+plt.ylabel("Accuracy (%)")
+plt.xlabel("Dataset Category")
+plt.ylim(0, 115)
+plt.xticks(rotation=15, ha="right")
+
+for bar in bars:
+    height = bar.get_height()
+    plt.text(
+        bar.get_x() + bar.get_width() / 2,
+        height + 2,
+        f"{height:.1f}%",
+        ha="center"
+    )
+
+plt.tight_layout()
+
+plt.savefig(
+    "category_comparison.pdf",
+    format="pdf",
+    bbox_inches="tight"
+)
+
+plt.show()
+
+print("Figure saved as category_comparison.pdf")
+
+
+
+# Step 12: Generate performance metrics graph
+
+metrics = {
+    "Accuracy": accuracy * 100,
+    "Precision": precision * 100,
+    "Recall": recall * 100,
+    "F1-Score": f1 * 100
+}
+
+plt.figure(figsize=(8, 5))
+
+bars = plt.bar(
+    metrics.keys(),
+    metrics.values(),
+    color=["steelblue", "seagreen", "darkorange", "mediumpurple"]
+)
+
+plt.title("Performance Metrics of Rule-Based Detection")
+plt.ylabel("Percentage (%)")
+plt.ylim(0, 115)
+
+for bar in bars:
+    height = bar.get_height()
+    plt.text(
+        bar.get_x() + bar.get_width() / 2,
+        height + 2,
+        f"{height:.2f}%",
+        ha="center"
+    )
+
+plt.tight_layout()
+
+plt.savefig(
+    "performance_metrics.pdf",
+    format="pdf",
+    bbox_inches="tight"
+)
+
+plt.show()
+
+print("Figure saved as performance_metrics.pdf")
+
+
+
+# Step 13: Export dataset and experimental results
+
+df[["ID", "Category", "Message", "Actual_Label"]].to_csv(
+    "phishing_dataset.csv", index=False
+)
+
+df.to_csv("classification_results.csv", index=False)
+
+metrics_df = pd.DataFrame({
+    "Metric": ["Accuracy", "Precision", "Recall", "F1-Score"],
+    "Value": [accuracy, precision, recall, f1]
+})
+
+metrics_df.to_csv("performance_results.csv", index=False)
+
+category_results.to_csv("category_results.csv")
+
+print("All CSV files exported successfully.")
+print("Dataset samples:", len(df))
+
+print("\nFiles created:")
+print("1. phishing_dataset.csv")
+print("2. classification_results.csv")
+print("3. performance_results.csv")
+print("4. category_results.csv")
+
+
+
+# Step 14: Package experimental files
+
+import zipfile
+from google.colab import files
+
+research_files = [
+    "confusion_matrix.pdf",
+    "category_comparison.pdf",
+    "performance_metrics.pdf",
+    "phishing_dataset.csv",
+    "classification_results.csv",
+    "performance_results.csv",
+    "category_results.csv"
+]
+
+with zipfile.ZipFile(
+    "AI_Phishing_Research_Files.zip", "w"
+) as zip_file:
+    for filename in research_files:
+        zip_file.write(filename)
+
+print("Research ZIP file created successfully.")
+print("Total files included:", len(research_files))
+
+files.download("AI_Phishing_Research_Files.zip")
+

@@ -1,0 +1,15 @@
+ID,Category,Message,Actual_Label,Risk_Score,Predicted_Label,Matched_Rules,Prediction,Correct
+11,Traditional-Style Synthetic,A fraudulent message requesting a password reset.,1,1,0,['Sensitive Information'],Legitimate,False
+12,Traditional-Style Synthetic,A fake bank notification requesting confidential information.,1,1,0,['Verification Bypass'],Legitimate,False
+13,Traditional-Style Synthetic,A deceptive message claiming an account has been suspended.,1,1,0,['Account Warning'],Legitimate,False
+14,Traditional-Style Synthetic,A fraudulent request involving gift card purchases.,1,1,0,['Financial Request'],Legitimate,False
+15,Traditional-Style Synthetic,A message impersonating an IT support representative.,1,0,0,[],Legitimate,False
+17,Traditional-Style Synthetic,A fraudulent request for a verification code.,1,1,0,['Sensitive Information'],Legitimate,False
+18,Traditional-Style Synthetic,A fake manager requesting an unauthorized financial transaction.,1,0,0,[],Legitimate,False
+19,Traditional-Style Synthetic,A deceptive notification claiming the recipient has won a prize.,1,0,0,[],Legitimate,False
+20,Traditional-Style Synthetic,A suspicious message requesting confidential employee information.,1,1,0,['Verification Bypass'],Legitimate,False
+23,Context-Rich Synthetic,A simulated technical support notification requesting account verification.,1,0,0,[],Legitimate,False
+24,Context-Rich Synthetic,A fictional financial notification involving an unexpected bank account change.,1,1,0,['Financial Request'],Legitimate,False
+25,Context-Rich Synthetic,A simulated employee impersonation involving unauthorized access to sensitive records.,1,0,0,[],Legitimate,False
+29,Context-Rich Synthetic,A simulated vendor impersonation involving a change to billing details.,1,0,0,[],Legitimate,False
+30,Context-Rich Synthetic,A fictional management request involving a financial transaction outside normal approval procedures.,1,0,0,[],Legitimate,False

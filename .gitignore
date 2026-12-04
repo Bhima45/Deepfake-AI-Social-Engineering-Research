@@ -1,0 +1,7 @@
+
+# Revised research experiment exclusions
+.venv/
+__pycache__/
+*.pyc
+revised_experiment/data/
+.ipynb_checkpoints/
