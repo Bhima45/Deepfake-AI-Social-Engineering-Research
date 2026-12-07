@@ -11,6 +11,7 @@ and Organizational Defense Strategies
 - Bhim PunChhantyal
 - Pasang Sherpa
 - Nikesh Raut
+
 **Institution:** LaGuardia Community College, CUNY  
 Long Island City, New York, USA
 
