@@ -297,3 +297,57 @@ tables, and performance graphs.
 This research is conducted for academic and defensive
 cybersecurity purposes. No phishing messages were sent
 to real users during the experiment.
+
+## Security Interpretation and Deployment Recommendations
+
+The revised experiment provides several important lessons for organizations that want to improve phishing and social engineering defenses.
+
+### 1. Use Multiple Detection Layers
+
+Organizations should not depend on a single phishing detection technique. The experiment showed that the rule-based approaches detected some phishing emails, but their performance was lower than the machine learning model.
+
+A layered security system can combine rule-based detection, machine learning, email filtering, authentication controls, and human review. If one security control fails to identify a suspicious message, another control may still detect or limit the threat.
+
+### 2. Understand the Limits of Rule-Based Detection
+
+Rule-based detection is useful because its decisions are relatively easy to understand. Security teams can identify which keywords, patterns, or suspicious characteristics caused a message to be flagged.
+
+However, attackers can change their language to avoid predefined rules. AI-generated phishing messages may also use professional language and avoid obvious suspicious keywords. Organizations should therefore avoid relying only on fixed rules.
+
+### 3. Use Machine Learning Carefully
+
+The TF-IDF and Logistic Regression model achieved the strongest performance in the revised experiment. This demonstrates that machine learning can identify textual patterns that simple keyword rules may miss.
+
+However, high experimental accuracy does not mean that a model will detect every real-world attack. Model performance can change when attackers use different writing styles, new phishing techniques, or data that differs from the training dataset.
+
+### 4. Maintain Human Verification
+
+Automated detection should support human decision-making rather than completely replace it. Employees should independently verify unusual requests involving passwords, confidential information, account access, or financial transactions.
+
+A message that passes an automated phishing detector should not automatically be considered trustworthy. Context, sender identity, and the requested action should also be evaluated.
+
+### 5. Protect High-Risk Transactions
+
+Organizations should use stronger verification procedures for sensitive actions. Financial transfers, password resets, changes to account information, and access to confidential records should require additional verification.
+
+For high-risk transactions, organizations can require confirmation through a separate trusted communication channel or approval from more than one authorized employee.
+
+### 6. Prepare for AI-Generated Threats
+
+The revised experiment focuses primarily on phishing email text and does not directly test audio or video deepfakes. Future security systems should consider multiple forms of AI-generated social engineering.
+
+Employees should understand that realistic writing, familiar voices, and convincing video are not sufficient proof of identity. Independent verification becomes increasingly important as generative AI technology improves.
+
+### 7. Continuously Evaluate Detection Systems
+
+Phishing detection systems should be tested regularly using recent and diverse datasets. Attack techniques change over time, so performance measured on one dataset may not represent future performance.
+
+Organizations should monitor false positives and false negatives and update their detection methods when weaknesses are identified.
+
+### 8. Defense-in-Depth Strategy
+
+The experimental findings support a defense-in-depth approach to social engineering security. Machine learning can provide strong automated detection, while rule-based systems provide explainable indicators and additional filtering.
+
+These technical controls should be combined with multi-factor authentication, employee security awareness, independent identity verification, incident reporting procedures, and organizational security policies.
+
+The goal should not be to depend on one perfect detection system. Instead, organizations should build several security layers so that the failure of one control does not automatically result in a successful social engineering attack.
