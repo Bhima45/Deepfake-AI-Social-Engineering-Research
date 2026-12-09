@@ -176,6 +176,21 @@ Sensitive requests, such as financial transfers, password changes, or access to 
 
 Technical detection tools are useful, but they should be combined with human verification, employee awareness, and organizational security policies.
 
+## Practical Security Recommendations
+
+Based on the research findings, organizations should consider the following security practices:
+
+- Implement phishing-resistant multi-factor authentication (MFA) to strengthen account security.
+- Conduct regular employee training on AI-generated phishing and deepfake threats.
+- Verify unusual financial requests through a separate, trusted communication channel.
+- Require approval from multiple authorized employees for sensitive financial transactions.
+- Combine machine learning detection with traditional rule-based security tools.
+- Establish a clear incident reporting system for suspicious emails, phone calls, and video communications.
+- Regularly update detection systems using recent and diverse threat datasets.
+- Conduct authorized security awareness exercises to evaluate employee preparedness.
+
+These recommendations emphasize the importance of combining technology, human awareness, and organizational policies to reduce cybersecurity risks.
+
 ## Human Risk Analysis
 
 AI-generated social engineering creates significant human security risks because attackers can exploit trust, urgency, fear, and authority to influence users' decisions. Deepfake audio and video can increase this risk by imitating familiar voices and appearances, while AI-generated phishing messages may use professional and convincing language.
