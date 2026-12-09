@@ -252,6 +252,10 @@ These findings suggest that combining rule-based detection, machine learning, em
 
 However, the high performance achieved in this experiment does not guarantee similar results against modern AI-generated phishing or deepfake attacks. Further testing with independent and more recent datasets is necessary.
 
+### Dataset Bias and Model Reliability
+
+Although the machine learning model achieved 98.75% accuracy, differences between the datasets may have influenced the results. Future research should include larger, more diverse, and recent datasets to reduce bias and improve detection reliability in real-world environments.
+
 ### Limitations
 
 The experiment uses historical email datasets and
