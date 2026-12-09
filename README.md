@@ -198,6 +198,7 @@ AI-generated social engineering creates significant human security risks because
 Employees should not assume that a familiar voice, realistic video, or well-written message proves a person's identity. Suspicious requests involving passwords, financial transactions, confidential information, or account access should be independently verified before any action is taken.
 
 Human judgment remains an important part of cybersecurity. Organizations should therefore combine technical detection systems with security awareness training and clear verification procedures.
+
 ## Revised Experimental Evaluation
 
 The original synthetic phishing experiment was extended
