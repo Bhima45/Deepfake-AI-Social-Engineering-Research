@@ -224,6 +224,18 @@ performance than the original rules. Logistic regression
 achieved the highest performance on the selected
 test dataset.
 
+## Comparative Analysis of Detection Methods
+
+The experimental results show that machine learning performed better than traditional rule-based detection on the selected email dataset. The original rule-based method achieved an accuracy of 73.50%, while the improved rule-based method increased accuracy to 75.25%. Although the improved rules provided better results, they still failed to detect a significant number of phishing emails.
+
+The TF-IDF and Logistic Regression model achieved an accuracy of 98.75% and a recall of 98.00%. Compared to the original rule-based method, the machine learning model improved accuracy by 25.25 percentage points and recall by 42 percentage points.
+
+Rule-based detection is useful because it is simple, explainable, and easy to implement. However, it depends on predefined keywords and patterns. Machine learning can identify more complex textual patterns, although its performance depends on the quality and diversity of the training dataset.
+
+These findings suggest that combining rule-based detection, machine learning, employee awareness, and independent verification may provide a stronger defense against social engineering attacks.
+
+However, the high performance achieved in this experiment does not guarantee similar results against modern AI-generated phishing or deepfake attacks. Further testing with independent and more recent datasets is necessary.
+
 ### Limitations
 
 The experiment uses historical email datasets and
